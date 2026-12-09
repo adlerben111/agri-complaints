@@ -1,0 +1,156 @@
+{
+  "train_rows": 500,
+  "test_rows": 50,
+  "missing_values": 0,
+  "duplicate_ids": 0,
+  "date_range": [
+    "2024-01-01 00:00:00",
+    "2024-10-31 00:00:00"
+  ],
+  "label_mapping": {
+    "Damaged Goods": 0,
+    "Delivery Delay": 1,
+    "Documentation Error": 2,
+    "Missing Items": 3,
+    "Poor Communication": 4,
+    "Pricing Error": 5,
+    "Quality Issues": 6,
+    "Service Complaint": 7
+  },
+  "vocab_after_cleaning": 206,
+  "preprocessing_example": {
+    "raw": "Order ORD-832052 is severely delayed. We needed these bell peppers by 2025-10-28 for our retail operations.",
+    "normalized": "order ordid is severely delayed we needed these bell peppers by datetok for our retail operations",
+    "stopwords_removed": "order ordid severely delayed needed bell peppers datetok retail operations"
+  },
+  "train_unique_normalized_texts": 230,
+  "test_texts_seen_in_train": 37,
+  "text_product_mismatch_rate": 0.974169741697417,
+  "text_dates_after_2024": 70,
+  "category_counts": {
+    "Delivery Delay": 138,
+    "Damaged Goods": 89,
+    "Missing Items": 80,
+    "Pricing Error": 59,
+    "Service Complaint": 38,
+    "Quality Issues": 37,
+    "Poor Communication": 34,
+    "Documentation Error": 25
+  },
+  "priority_counts": {
+    "medium": 225,
+    "high": 140,
+    "low": 100,
+    "critical": 35
+  },
+  "channel_counts": {
+    "social": 140,
+    "app": 126,
+    "email": 120,
+    "web": 114
+  },
+  "region_counts": {
+    "North America": 174,
+    "Europe": 169,
+    "Asia": 157
+  },
+  "category_priority_share": {
+    "Damaged Goods": {
+      "low": 0.101,
+      "medium": 0.315,
+      "high": 0.438,
+      "critical": 0.146
+    },
+    "Delivery Delay": {
+      "low": 0.21,
+      "medium": 0.457,
+      "high": 0.275,
+      "critical": 0.058
+    },
+    "Documentation Error": {
+      "low": 0.32,
+      "medium": 0.6,
+      "high": 0.08,
+      "critical": 0.0
+    },
+    "Missing Items": {
+      "low": 0.175,
+      "medium": 0.612,
+      "high": 0.2,
+      "critical": 0.012
+    },
+    "Poor Communication": {
+      "low": 0.412,
+      "medium": 0.412,
+      "high": 0.147,
+      "critical": 0.029
+    },
+    "Pricing Error": {
+      "low": 0.305,
+      "medium": 0.508,
+      "high": 0.136,
+      "critical": 0.051
+    },
+    "Quality Issues": {
+      "low": 0.054,
+      "medium": 0.216,
+      "high": 0.514,
+      "critical": 0.216
+    },
+    "Service Complaint": {
+      "low": 0.158,
+      "medium": 0.474,
+      "high": 0.342,
+      "critical": 0.026
+    }
+  },
+  "note_resolution_outcomes": "The datasets contain no resolution-outcome/status column; 'priority' is the only outcome-like field, so severity mix per category is analysed instead. Historical resolutions come from the KB resolution guides.",
+  "monthly_total": {
+    "2024-01-01": 51,
+    "2024-02-01": 48,
+    "2024-03-01": 51,
+    "2024-04-01": 49,
+    "2024-05-01": 51,
+    "2024-06-01": 49,
+    "2024-07-01": 51,
+    "2024-08-01": 51,
+    "2024-09-01": 49,
+    "2024-10-01": 50
+  },
+  "weekday_counts": {
+    "Tuesday": 74,
+    "Monday": 73,
+    "Wednesday": 72,
+    "Friday": 72,
+    "Saturday": 72,
+    "Thursday": 69,
+    "Sunday": 68
+  },
+  "imbalance_ratio_max_min": 5.52,
+  "minority_categories": [
+    "Service Complaint",
+    "Quality Issues",
+    "Poor Communication",
+    "Documentation Error"
+  ],
+  "majority_categories": [
+    "Delivery Delay",
+    "Damaged Goods",
+    "Missing Items"
+  ],
+  "balanced_counts": {
+    "Documentation Error": 111,
+    "Missing Items": 111,
+    "Damaged Goods": 111,
+    "Pricing Error": 111,
+    "Service Complaint": 111,
+    "Poor Communication": 111,
+    "Delivery Delay": 111,
+    "Quality Issues": 111
+  },
+  "splits": {
+    "train_split": 400,
+    "val_split": 100,
+    "train_balanced": 888
+  }
+}

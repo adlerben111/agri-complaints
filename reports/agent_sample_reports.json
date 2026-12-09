@@ -1,0 +1,1887 @@
+[
+  {
+    "complaint": "Shipment ORD-965472 stuck in transit for 7 days. This is causing major disruptions to our supply chain.",
+    "metadata": {
+      "customer_id": "CUST-2091",
+      "supplier_id": "SUP-12850",
+      "region": "Asia",
+      "channel": "web",
+      "priority": "medium",
+      "product_category": "tomatoes",
+      "order_id": "ORD-965472"
+    },
+    "entities": {
+      "order_id": "ORD-965472",
+      "days": 7
+    },
+    "category": "Delivery Delay",
+    "confidence": 0.997,
+    "severity": "high",
+    "severity_score": 55,
+    "severity_rationale": "Category 'Delivery Delay' baseline; 7 days delay / no response; Stated priority 'medium'",
+    "escalation": {
+      "escalate": true,
+      "level": "supervisor",
+      "deadline_hours": 1,
+      "notify": [
+        "Supervisor"
+      ],
+      "reasons": [
+        "High severity: Escalation Policy requires supervisor notification within 1 hour"
+      ],
+      "unresolved_by_kb": false,
+      "auto_follow_up": "Escalate automatically if unresolved after 48 hours (Escalation Policy)"
+    },
+    "plan": [
+      {
+        "phase": "Acknowledge",
+        "action": "Acknowledge the complaint for ORD-965472 and confirm ownership",
+        "owner": "Customer Service",
+        "due_hours": 2,
+        "source": "SOP"
+      },
+      {
+        "phase": "Resolve",
+        "action": "Check warehouse dispatch logs",
+        "owner": "Customer Service",
+        "due_hours": 24,
+        "source": "KB-00003"
+      },
+      {
+        "phase": "Resolve",
+        "action": "Verify carrier pickup time",
+        "owner": "Operations",
+        "due_hours": 24,
+        "source": "KB-00003"
+      },
+      {
+        "phase": "Resolve",
+        "action": "Identify bottleneck (warehouse/transit/last-mile)",
+        "owner": "Operations",
+        "due_hours": 24,
+        "source": "KB-00003"
+      },
+      {
+        "phase": "Resolve",
+        "action": "Communicate transparently with customer",
+        "owner": "Operations",
+        "due_hours": 24,
+        "source": "KB-00003"
+      },
+      {
+        "phase": "Resolve",
+        "action": "Offer compensation based on delay severity and customer tier",
+        "owner": "Operations",
+        "due_hours": 24,
+        "source": "KB-00003"
+      },
+      {
+        "phase": "Compensate",
+        "action": "Propose goodwill within policy: service credit $100-$250 or a 20-30% discount on your next order (final amount depends on order value)",
+        "owner": "Account Manager",
+        "due_hours": 24,
+        "source": "Compensation Guidelines"
+      },
+      {
+        "phase": "Follow up",
+        "action": "Follow up with the customer to confirm satisfaction after resolution",
+        "owner": "Customer Service",
+        "due_hours": 48,
+        "source": "Customer Communication Standards"
+      }
+    ],
+    "sla": {
+      "acknowledge_hours": 2,
+      "start_resolution_hours": 24,
+      "start_resolution_critical_hours": 4,
+      "follow_up_hours": 24
+    },
+    "sources": [
+      {
+        "doc_id": "KB-00003",
+        "type": "resolution_guide",
+        "category": "Delivery Delay",
+        "score": 0.026
+      },
+      {
+        "doc_id": "KB-00001",
+        "type": "resolution_guide",
+        "category": "Delivery Delay",
+        "score": 0.025
+      },
+      {
+        "doc_id": "KB-00002",
+        "type": "resolution_guide",
+        "category": "Delivery Delay",
+        "score": 0.011
+      },
+      {
+        "doc_id": "KB-00035",
+        "type": "sop",
+        "category": "General",
+        "score": 0.99
+      },
+      {
+        "doc_id": "KB-00025",
+        "type": "sop",
+        "category": "General",
+        "score": 0.172
+      },
+      {
+        "doc_id": "KB-00065",
+        "type": "sop",
+        "category": "General",
+        "score": 0.763
+      },
+      {
+        "doc_id": "KB-00055",
+        "type": "sop",
+        "category": "General",
+        "score": 0.013
+      }
+    ],
+    "supplier_profile": null,
+    "customer_reply": {
+      "subject": "Your complaint (order ORD-965472) - we're on it",
+      "body": "Dear Customer,\n\nI'm sorry your order has been delayed - we know how time-sensitive perishable produce is. We have received your complaint (order ORD-965472) about your delivery and it is being handled as a high-priority case.\nHere is what happens next: our team will start work on this within 24 hours, and you will receive an update from us by then.\nOur planned steps: identify bottleneck (warehouse/transit/last-mile); communicate transparently with customer.\nAs a goodwill gesture we expect to offer a service credit or a 20-30% discount on your next order; we will confirm the final amount once we have verified the details.\nBecause of the nature of this issue, a senior manager is also reviewing your case and will contact you directly.\nWe will follow up within 24 hours of resolution to make sure you are satisfied.\n\nKind regards,\nCustomer Resolution Team",
+      "generated_by": "template",
+      "tone": "urgent-empathetic"
+    },
+    "recommendations": [
+      "Escalate to supervisor within 1h",
+      "Start resolution within 24h following KB-00003",
+      "Offer goodwill within $100-$250 credit or a 20-30% discount on your next order"
+    ],
+    "agent_trace": [
+      {
+        "agent": "Classifier (ANN)",
+        "seconds": 0.5836,
+        "summary": "Delivery Delay (100%)"
+      },
+      {
+        "agent": "Analyzer",
+        "seconds": 0.0057,
+        "summary": "high (score 55)"
+      },
+      {
+        "agent": "Investigator",
+        "seconds": 0.0059,
+        "summary": "3 guides, 4 policies, supplier profile not in KB"
+      },
+      {
+        "agent": "Planner",
+        "seconds": 0.0003,
+        "summary": "8 steps, resolution starts within 24h"
+      },
+      {
+        "agent": "Escalation Manager",
+        "seconds": 0.0,
+        "summary": "ESCALATE -> supervisor (1 reason(s))"
+      },
+      {
+        "agent": "Communicator",
+        "seconds": 0.0002,
+        "summary": "drafted reply (template, 142 words)"
+      }
+    ],
+    "complaint_id": "CMP-000001"
+  },
+  {
+    "complaint": "Paperwork for shipment ORD-272769 has wrong product codes. This is delaying our processing.",
+    "metadata": {
+      "customer_id": "CUST-1565",
+      "supplier_id": "SUP-12632",
+      "region": "Europe",
+      "channel": "email",
+      "priority": "medium",
+      "product_category": "bell peppers",
+      "order_id": "ORD-272769"
+    },
+    "entities": {
+      "order_id": "ORD-272769"
+    },
+    "category": "Documentation Error",
+    "confidence": 0.987,
+    "severity": "low",
+    "severity_score": 20,
+    "severity_rationale": "Category 'Documentation Error' baseline; Stated priority 'medium'",
+    "escalation": {
+      "escalate": false,
+      "level": "none",
+      "deadline_hours": null,
+      "notify": [],
+      "reasons": [],
+      "unresolved_by_kb": false,
+      "auto_follow_up": "Escalate automatically if unresolved after 48 hours (Escalation Policy)"
+    },
+    "plan": [
+      {
+        "phase": "Acknowledge",
+        "action": "Acknowledge the complaint for ORD-272769 and confirm ownership",
+        "owner": "Customer Service",
+        "due_hours": 2,
+        "source": "SOP"
+      },
+      {
+        "phase": "Resolve",
+        "action": "Verify required certificates for product/region",
+        "owner": "Customer Service",
+        "due_hours": 24,
+        "source": "KB-00021"
+      },
+      {
+        "phase": "Resolve",
+        "action": "Obtain from supplier or quality team",
+        "owner": "Operations",
+        "due_hours": 24,
+        "source": "KB-00021"
+      },
+      {
+        "phase": "Resolve",
+        "action": "Provide digital copies immediately",
+        "owner": "Operations",
+        "due_hours": 24,
+        "source": "KB-00021"
+      },
+      {
+        "phase": "Resolve",
+        "action": "Mail originals overnight",
+        "owner": "Operations",
+        "due_hours": 24,
+        "source": "KB-00021"
+      },
+      {
+        "phase": "Resolve",
+        "action": "Add to shipment checklist for future orders",
+        "owner": "Operations",
+        "due_hours": 24,
+        "source": "KB-00021"
+      },
+      {
+        "phase": "Compensate",
+        "action": "Propose goodwill within policy: service credit $25-$50 or a 10% discount on your next order (final amount depends on order value)",
+        "owner": "Account Manager",
+        "due_hours": 24,
+        "source": "Compensation Guidelines"
+      },
+      {
+        "phase": "Follow up",
+        "action": "Follow up with the customer to confirm satisfaction after resolution",
+        "owner": "Customer Service",
+        "due_hours": 48,
+        "source": "Customer Communication Standards"
+      }
+    ],
+    "sla": {
+      "acknowledge_hours": 2,
+      "start_resolution_hours": 24,
+      "start_resolution_critical_hours": 4,
+      "follow_up_hours": 24
+    },
+    "sources": [
+      {
+        "doc_id": "KB-00021",
+        "type": "resolution_guide",
+        "category": "Documentation Error",
+        "score": 0.052
+      },
+      {
+        "doc_id": "KB-00020",
+        "type": "resolution_guide",
+        "category": "Documentation Error",
+        "score": 0.045
+      },
+      {
+        "doc_id": "KB-00019",
+        "type": "resolution_guide",
+        "category": "Documentation Error",
+        "score": 0.044
+      },
+      {
+        "doc_id": "KB-00035",
+        "type": "sop",
+        "category": "General",
+        "score": 0.986
+      },
+      {
+        "doc_id": "KB-00025",
+        "type": "sop",
+        "category": "General",
+        "score": 0.217
+      },
+      {
+        "doc_id": "KB-00065",
+        "type": "sop",
+        "category": "General",
+        "score": 0.58
+      },
+      {
+        "doc_id": "KB-00045",
+        "type": "sop",
+        "category": "General",
+        "score": 0.008
+      },
+      {
+        "doc_id": "KB-00055",
+        "type": "sop",
+        "category": "General",
+        "score": 0.467
+      }
+    ],
+    "supplier_profile": null,
+    "customer_reply": {
+      "subject": "Your complaint (order ORD-272769) - we're on it",
+      "body": "Dear Customer,\n\nThank you for letting us know about the documentation error, and I apologise for the inconvenience. We have received your complaint (order ORD-272769) about your delivery and it is being handled as a low-priority case.\nHere is what happens next: our team will start work on this within 24 hours, and you will receive an update from us by then.\nOur planned steps: verify required certificates for product/region; provide digital copies immediately.\nAs a goodwill gesture we expect to offer a service credit or a 10% discount on your next order; we will confirm the final amount once we have verified the details.\nWe will follow up within 24 hours of resolution to make sure you are satisfied.\n\nKind regards,\nCustomer Resolution Team",
+      "generated_by": "template",
+      "tone": "empathetic"
+    },
+    "recommendations": [
+      "Start resolution within 24h following KB-00021",
+      "Offer goodwill within $25-$50 credit or a 10% discount on your next order"
+    ],
+    "agent_trace": [
+      {
+        "agent": "Classifier (ANN)",
+        "seconds": 0.0014,
+        "summary": "Documentation Error (99%)"
+      },
+      {
+        "agent": "Analyzer",
+        "seconds": 0.0,
+        "summary": "low (score 20)"
+      },
+      {
+        "agent": "Investigator",
+        "seconds": 0.0048,
+        "summary": "3 guides, 5 policies, supplier profile not in KB"
+      },
+      {
+        "agent": "Planner",
+        "seconds": 0.0,
+        "summary": "8 steps, resolution starts within 24h"
+      },
+      {
+        "agent": "Escalation Manager",
+        "seconds": 0.0,
+        "summary": "no escalation (0 reason(s))"
+      },
+      {
+        "agent": "Communicator",
+        "seconds": 0.0,
+        "summary": "drafted reply (template, 125 words)"
+      }
+    ],
+    "complaint_id": "CMP-000002"
+  },
+  {
+    "complaint": "Quality of mangoes in order ORD-463541 is substandard. Items are not fresh as promised.",
+    "metadata": {
+      "customer_id": "CUST-1860",
+      "supplier_id": "SUP-10371",
+      "region": "Europe",
+      "channel": "social",
+      "priority": "high",
+      "product_category": "lemons",
+      "order_id": "ORD-463541"
+    },
+    "entities": {
+      "order_id": "ORD-463541",
+      "product": "mangoes"
+    },
+    "category": "Quality Issues",
+    "confidence": 0.965,
+    "severity": "high",
+    "severity_score": 60,
+    "severity_rationale": "Category 'Quality Issues' baseline; Stated priority 'high'",
+    "escalation": {
+      "escalate": true,
+      "level": "supervisor",
+      "deadline_hours": 1,
+      "notify": [
+        "Supervisor"
+      ],
+      "reasons": [
+        "High severity: Escalation Policy requires supervisor notification within 1 hour"
+      ],
+      "unresolved_by_kb": false,
+      "auto_follow_up": "Escalate automatically if unresolved after 48 hours (Escalation Policy)"
+    },
+    "plan": [
+      {
+        "phase": "Acknowledge",
+        "action": "Acknowledge the complaint for ORD-463541 and confirm ownership",
+        "owner": "Customer Service",
+        "due_hours": 2,
+        "source": "SOP"
+      },
+      {
+        "phase": "Resolve",
+        "action": "Request detailed description and photos",
+        "owner": "Customer Service",
+        "due_hours": 24,
+        "source": "KB-00016"
+      },
+      {
+        "phase": "Resolve",
+        "action": "Arrange immediate replacement",
+        "owner": "Operations",
+        "due_hours": 24,
+        "source": "KB-00016"
+      },
+      {
+        "phase": "Resolve",
+        "action": "Initiate supplier quality audit",
+        "owner": "Operations",
+        "due_hours": 24,
+        "source": "KB-00016"
+      },
+      {
+        "phase": "Resolve",
+        "action": "Offer full refund plus 25% credit",
+        "owner": "Operations",
+        "due_hours": 24,
+        "source": "KB-00016"
+      },
+      {
+        "phase": "Resolve",
+        "action": "Document issue for supplier scorecard review",
+        "owner": "Operations",
+        "due_hours": 24,
+        "source": "KB-00016"
+      },
+      {
+        "phase": "Compensate",
+        "action": "Propose goodwill within policy: service credit $100-$250 or a 20-30% discount on your next order (final amount depends on order value)",
+        "owner": "Account Manager",
+        "due_hours": 24,
+        "source": "Compensation Guidelines"
+      },
+      {
+        "phase": "Prevent",
+        "action": "Record the incident against the supplier for the monthly quality score review",
+        "owner": "Supplier QA",
+        "due_hours": 72,
+        "source": "Quality Assurance Protocol"
+      },
+      {
+        "phase": "Follow up",
+        "action": "Follow up with the customer to confirm satisfaction after resolution",
+        "owner": "Customer Service",
+        "due_hours": 48,
+        "source": "Customer Communication Standards"
+      }
+    ],
+    "sla": {
+      "acknowledge_hours": 2,
+      "start_resolution_hours": 24,
+      "start_resolution_critical_hours": 4,
+      "follow_up_hours": 24
+    },
+    "sources": [
+      {
+        "doc_id": "KB-00016",
+        "type": "resolution_guide",
+        "category": "Quality Issues",
+        "score": 0.022
+      },
+      {
+        "doc_id": "KB-00018",
+        "type": "resolution_guide",
+        "category": "Quality Issues",
+        "score": 0.02
+      },
+      {
+        "doc_id": "KB-00017",
+        "type": "resolution_guide",
+        "category": "Quality Issues",
+        "score": 0.018
+      },
+      {
+        "doc_id": "KB-00035",
+        "type": "sop",
+        "category": "General",
+        "score": 0.99
+      },
+      {
+        "doc_id": "KB-00025",
+        "type": "sop",
+        "category": "General",
+        "score": 0.172
+      },
+      {
+        "doc_id": "KB-00065",
+        "type": "sop",
+        "category": "General",
+        "score": 0.841
+      },
+      {
+        "doc_id": "KB-00055",
+        "type": "sop",
+        "category": "General",
+        "score": 0.467
+      }
+    ],
+    "supplier_profile": null,
+    "customer_reply": {
+      "subject": "Your complaint (order ORD-463541) - we're on it",
+      "body": "Dear Customer,\n\nI'm sorry the produce did not meet the quality you expect from us. We have received your complaint (order ORD-463541) about your delivery of mangoes and it is being handled as a high-priority case.\nHere is what happens next: our team will start work on this within 24 hours, and you will receive an update from us by then.\nOur planned steps: request detailed description and photos; arrange immediate replacement.\nIf you can, please send photos of the affected produce so our quality team can trace the batch.\nAs a goodwill gesture we expect to offer a service credit or a 20-30% discount on your next order; we will confirm the final amount once we have verified the details.\nBecause of the nature of this issue, a senior manager is also reviewing your case and will contact you directly.\nWe will follow up within 24 hours of resolution to make sure you are satisfied.\n\nKind regards,\nCustomer Resolution Team",
+      "generated_by": "template",
+      "tone": "urgent-empathetic"
+    },
+    "recommendations": [
+      "Escalate to supervisor within 1h",
+      "Start resolution within 24h following KB-00016",
+      "Offer goodwill within $100-$250 credit or a 20-30% discount on your next order"
+    ],
+    "agent_trace": [
+      {
+        "agent": "Classifier (ANN)",
+        "seconds": 0.0014,
+        "summary": "Quality Issues (97%)"
+      },
+      {
+        "agent": "Analyzer",
+        "seconds": 0.0,
+        "summary": "high (score 60)"
+      },
+      {
+        "agent": "Investigator",
+        "seconds": 0.0048,
+        "summary": "3 guides, 4 policies, supplier profile not in KB"
+      },
+      {
+        "agent": "Planner",
+        "seconds": 0.0,
+        "summary": "9 steps, resolution starts within 24h"
+      },
+      {
+        "agent": "Escalation Manager",
+        "seconds": 0.0,
+        "summary": "ESCALATE -> supervisor (1 reason(s))"
+      },
+      {
+        "agent": "Communicator",
+        "seconds": 0.0,
+        "summary": "drafted reply (template, 161 words)"
+      }
+    ],
+    "complaint_id": "CMP-000003"
+  },
+  {
+    "complaint": "Order ORD-609763 missing items. Expected 187 but received only 66 mangoes.",
+    "metadata": {
+      "customer_id": "CUST-2215",
+      "supplier_id": "SUP-11305",
+      "region": "Asia",
+      "channel": "social",
+      "priority": "high",
+      "product_category": "cherries",
+      "order_id": "ORD-609763"
+    },
+    "entities": {
+      "order_id": "ORD-609763",
+      "units_expected": 187,
+      "units_received": 66,
+      "units_missing": 121,
+      "missing_pct": 64.7,
+      "product": "mangoes"
+    },
+    "category": "Missing Items",
+    "confidence": 0.999,
+    "severity": "critical",
+    "severity_score": 70,
+    "severity_rationale": "Category 'Missing Items' baseline; 64.7% of ordered units missing; Stated priority 'high'",
+    "escalation": {
+      "escalate": true,
+      "level": "operations_manager",
+      "deadline_hours": 0,
+      "notify": [
+        "Operations Manager"
+      ],
+      "reasons": [
+        "Critical severity: Escalation Policy requires operations manager immediately"
+      ],
+      "unresolved_by_kb": false,
+      "auto_follow_up": "Escalate automatically if unresolved after 48 hours (Escalation Policy)"
+    },
+    "plan": [
+      {
+        "phase": "Acknowledge",
+        "action": "Acknowledge the complaint for ORD-609763 and confirm ownership",
+        "owner": "Customer Service",
+        "due_hours": 2,
+        "source": "SOP"
+      },
+      {
+        "phase": "Resolve",
+        "action": "Confirm missing items from packing documentation",
+        "owner": "Customer Service",
+        "due_hours": 4,
+        "source": "KB-00011"
+      },
+      {
+        "phase": "Resolve",
+        "action": "Expedite shipment of missing items within 24 hours",
+        "owner": "Operations",
+        "due_hours": 4,
+        "source": "KB-00011"
+      },
+      {
+        "phase": "Resolve",
+        "action": "Waive shipping charges",
+        "owner": "Operations",
+        "due_hours": 4,
+        "source": "KB-00011"
+      },
+      {
+        "phase": "Resolve",
+        "action": "Offer 15% discount on affected items",
+        "owner": "Operations",
+        "due_hours": 4,
+        "source": "KB-00011"
+      },
+      {
+        "phase": "Resolve",
+        "action": "Review warehouse processes if pattern emerges",
+        "owner": "Operations",
+        "due_hours": 4,
+        "source": "KB-00011"
+      },
+      {
+        "phase": "Compensate",
+        "action": "Propose goodwill within policy: service credit $250-$500 or a 20-30% discount on your next order (final amount depends on order value)",
+        "owner": "Account Manager",
+        "due_hours": 4,
+        "source": "Compensation Guidelines"
+      },
+      {
+        "phase": "Prevent",
+        "action": "Record the incident against the supplier for the monthly quality score review",
+        "owner": "Supplier QA",
+        "due_hours": 72,
+        "source": "Quality Assurance Protocol"
+      },
+      {
+        "phase": "Follow up",
+        "action": "Follow up with the customer to confirm satisfaction after resolution",
+        "owner": "Customer Service",
+        "due_hours": 28,
+        "source": "Customer Communication Standards"
+      }
+    ],
+    "sla": {
+      "acknowledge_hours": 2,
+      "start_resolution_hours": 24,
+      "start_resolution_critical_hours": 4,
+      "follow_up_hours": 24
+    },
+    "sources": [
+      {
+        "doc_id": "KB-00011",
+        "type": "resolution_guide",
+        "category": "Missing Items",
+        "score": 0.253
+      },
+      {
+        "doc_id": "KB-00010",
+        "type": "resolution_guide",
+        "category": "Missing Items",
+        "score": 0.242
+      },
+      {
+        "doc_id": "KB-00012",
+        "type": "resolution_guide",
+        "category": "Missing Items",
+        "score": 0.149
+      },
+      {
+        "doc_id": "KB-00035",
+        "type": "sop",
+        "category": "General",
+        "score": 0.973
+      },
+      {
+        "doc_id": "KB-00025",
+        "type": "sop",
+        "category": "General",
+        "score": 0.27
+      },
+      {
+        "doc_id": "KB-00065",
+        "type": "sop",
+        "category": "General",
+        "score": 0.654
+      },
+      {
+        "doc_id": "KB-00055",
+        "type": "sop",
+        "category": "General",
+        "score": 0.008
+      }
+    ],
+    "supplier_profile": null,
+    "customer_reply": {
+      "subject": "Your complaint (order ORD-609763) - we're on it",
+      "body": "Dear Customer,\n\nI'm sorry your order arrived incomplete. We have received your complaint (order ORD-609763) about your delivery of mangoes and it is being handled as a critical-priority case.\nHere is what happens next: our team will start work on this within 4 hours, and you will receive an update from us by then.\nOur planned steps: expedite shipment of missing items within 24 hours; waive shipping charges.\nPlease confirm the received quantity against your delivery note so we can ship the balance.\nAs a goodwill gesture we expect to offer a service credit or a 20-30% discount on your next order; we will confirm the final amount once we have verified the details.\nBecause of the nature of this issue, a senior manager is also reviewing your case and will contact you directly.\nWe will follow up within 24 hours of resolution to make sure you are satisfied.\n\nKind regards,\nCustomer Resolution Team",
+      "generated_by": "template",
+      "tone": "urgent-empathetic"
+    },
+    "recommendations": [
+      "Escalate to operations manager immediately",
+      "Start resolution within 4h following KB-00011",
+      "Offer goodwill within $250-$500 credit or a 20-30% discount on your next order"
+    ],
+    "agent_trace": [
+      {
+        "agent": "Classifier (ANN)",
+        "seconds": 0.0013,
+        "summary": "Missing Items (100%)"
+      },
+      {
+        "agent": "Analyzer",
+        "seconds": 0.0,
+        "summary": "critical (score 70)"
+      },
+      {
+        "agent": "Investigator",
+        "seconds": 0.0048,
+        "summary": "3 guides, 4 policies, supplier profile not in KB"
+      },
+      {
+        "agent": "Planner",
+        "seconds": 0.0001,
+        "summary": "9 steps, resolution starts within 4h"
+      },
+      {
+        "agent": "Escalation Manager",
+        "seconds": 0.0,
+        "summary": "ESCALATE -> operations_manager (1 reason(s))"
+      },
+      {
+        "agent": "Communicator",
+        "seconds": 0.0,
+        "summary": "drafted reply (template, 154 words)"
+      }
+    ],
+    "complaint_id": "CMP-000004"
+  },
+  {
+    "complaint": "Damaged goods in shipment ORD-255544. Temperature control appears to have failed, cucumbers are spoiled.",
+    "metadata": {
+      "customer_id": "CUST-1723",
+      "supplier_id": "SUP-12411",
+      "region": "Asia",
+      "channel": "web",
+      "priority": "high",
+      "product_category": "limes",
+      "order_id": "ORD-255544"
+    },
+    "entities": {
+      "order_id": "ORD-255544",
+      "product": "cucumbers"
+    },
+    "category": "Damaged Goods",
+    "confidence": 0.972,
+    "severity": "critical",
+    "severity_score": 85,
+    "severity_rationale": "Category 'Damaged Goods' baseline; Food-safety / spoilage language; Stated priority 'high'",
+    "escalation": {
+      "escalate": true,
+      "level": "operations_manager",
+      "deadline_hours": 0,
+      "notify": [
+        "Operations Manager",
+        "QA / Food Safety"
+      ],
+      "reasons": [
+        "Critical severity: Escalation Policy requires operations manager immediately",
+        "Possible food-safety issue: involve QA before any resale/disposal decision"
+      ],
+      "unresolved_by_kb": false,
+      "auto_follow_up": "Escalate automatically if unresolved after 48 hours (Escalation Policy)"
+    },
+    "plan": [
+      {
+        "phase": "Acknowledge",
+        "action": "Acknowledge the complaint for ORD-255544 and confirm ownership",
+        "owner": "Customer Service",
+        "due_hours": 2,
+        "source": "SOP"
+      },
+      {
+        "phase": "Resolve",
+        "action": "Request photo evidence from customer",
+        "owner": "Customer Service",
+        "due_hours": 4,
+        "source": "KB-00004"
+      },
+      {
+        "phase": "Resolve",
+        "action": "File claim with shipping carrier within 24 hours",
+        "owner": "Operations",
+        "due_hours": 4,
+        "source": "KB-00004"
+      },
+      {
+        "phase": "Resolve",
+        "action": "Arrange immediate replacement shipment",
+        "owner": "Operations",
+        "due_hours": 4,
+        "source": "KB-00004"
+      },
+      {
+        "phase": "Resolve",
+        "action": "Offer 20% discount or full refund. Document damage patterns for supplier feedback",
+        "owner": "Operations",
+        "due_hours": 4,
+        "source": "KB-00004"
+      },
+      {
+        "phase": "Compensate",
+        "action": "Propose goodwill within policy: service credit $250-$500 or a 20-30% discount on your next order (final amount depends on order value)",
+        "owner": "Account Manager",
+        "due_hours": 4,
+        "source": "Compensation Guidelines"
+      },
+      {
+        "phase": "Prevent",
+        "action": "Record the incident against the supplier for the monthly quality score review",
+        "owner": "Supplier QA",
+        "due_hours": 72,
+        "source": "Quality Assurance Protocol"
+      },
+      {
+        "phase": "Follow up",
+        "action": "Follow up with the customer to confirm satisfaction after resolution",
+        "owner": "Customer Service",
+        "due_hours": 28,
+        "source": "Customer Communication Standards"
+      }
+    ],
+    "sla": {
+      "acknowledge_hours": 2,
+      "start_resolution_hours": 24,
+      "start_resolution_critical_hours": 4,
+      "follow_up_hours": 24
+    },
+    "sources": [
+      {
+        "doc_id": "KB-00004",
+        "type": "resolution_guide",
+        "category": "Damaged Goods",
+        "score": 0.146
+      },
+      {
+        "doc_id": "KB-00006",
+        "type": "resolution_guide",
+        "category": "Damaged Goods",
+        "score": 0.124
+      },
+      {
+        "doc_id": "KB-00005",
+        "type": "resolution_guide",
+        "category": "Damaged Goods",
+        "score": 0.089
+      },
+      {
+        "doc_id": "KB-00035",
+        "type": "sop",
+        "category": "General",
+        "score": 0.973
+      },
+      {
+        "doc_id": "KB-00025",
+        "type": "sop",
+        "category": "General",
+        "score": 0.27
+      },
+      {
+        "doc_id": "KB-00065",
+        "type": "sop",
+        "category": "General",
+        "score": 0.672
+      },
+      {
+        "doc_id": "KB-00045",
+        "type": "sop",
+        "category": "General",
+        "score": 0.066
+      },
+      {
+        "doc_id": "KB-00055",
+        "type": "sop",
+        "category": "General",
+        "score": 0.467
+      }
+    ],
+    "supplier_profile": null,
+    "customer_reply": {
+      "subject": "Your complaint (order ORD-255544) - we're on it",
+      "body": "Dear Customer,\n\nI'm sorry your order arrived damaged. We have received your complaint (order ORD-255544) about your delivery of cucumbers and it is being handled as a critical-priority case.\nHere is what happens next: our team will start work on this within 4 hours, and you will receive an update from us by then.\nOur planned steps: request photo evidence from customer; arrange immediate replacement shipment.\nTo speed things up, please reply with photos of the damaged goods and packaging.\nAs a goodwill gesture we expect to offer a service credit or a 20-30% discount on your next order; we will confirm the final amount once we have verified the details.\nBecause of the nature of this issue, a senior manager is also reviewing your case and will contact you directly.\nWe will follow up within 24 hours of resolution to make sure you are satisfied.\n\nKind regards,\nCustomer Resolution Team",
+      "generated_by": "template",
+      "tone": "urgent-empathetic"
+    },
+    "recommendations": [
+      "Escalate to operations manager immediately",
+      "Start resolution within 4h following KB-00004",
+      "Offer goodwill within $250-$500 credit or a 20-30% discount on your next order"
+    ],
+    "agent_trace": [
+      {
+        "agent": "Classifier (ANN)",
+        "seconds": 0.0013,
+        "summary": "Damaged Goods (97%)"
+      },
+      {
+        "agent": "Analyzer",
+        "seconds": 0.0,
+        "summary": "critical (score 85)"
+      },
+      {
+        "agent": "Investigator",
+        "seconds": 0.0047,
+        "summary": "3 guides, 5 policies, supplier profile not in KB"
+      },
+      {
+        "agent": "Planner",
+        "seconds": 0.0,
+        "summary": "8 steps, resolution starts within 4h"
+      },
+      {
+        "agent": "Escalation Manager",
+        "seconds": 0.0,
+        "summary": "ESCALATE -> operations_manager (2 reason(s))"
+      },
+      {
+        "agent": "Communicator",
+        "seconds": 0.0,
+        "summary": "drafted reply (template, 151 words)"
+      }
+    ],
+    "complaint_id": "CMP-000005"
+  },
+  {
+    "complaint": "Received order ORD-269087 with 48% of avocados damaged. Packaging was inadequate.",
+    "metadata": {
+      "customer_id": "CUST-1487",
+      "supplier_id": "SUP-10452",
+      "region": "Europe",
+      "channel": "email",
+      "priority": "critical",
+      "product_category": "avocados",
+      "order_id": "ORD-269087"
+    },
+    "entities": {
+      "order_id": "ORD-269087",
+      "product": "avocados"
+    },
+    "category": "Damaged Goods",
+    "confidence": 0.769,
+    "severity": "high",
+    "severity_score": 65,
+    "severity_rationale": "Category 'Damaged Goods' baseline; Stated priority 'critical'",
+    "escalation": {
+      "escalate": true,
+      "level": "supervisor",
+      "deadline_hours": 1,
+      "notify": [
+        "Supervisor"
+      ],
+      "reasons": [
+        "High severity: Escalation Policy requires supervisor notification within 1 hour"
+      ],
+      "unresolved_by_kb": false,
+      "auto_follow_up": "Escalate automatically if unresolved after 48 hours (Escalation Policy)"
+    },
+    "plan": [
+      {
+        "phase": "Acknowledge",
+        "action": "Acknowledge the complaint for ORD-269087 and confirm ownership",
+        "owner": "Customer Service",
+        "due_hours": 2,
+        "source": "SOP"
+      },
+      {
+        "phase": "Resolve",
+        "action": "Collecting visual evidence",
+        "owner": "Customer Service",
+        "due_hours": 24,
+        "source": "KB-00006"
+      },
+      {
+        "phase": "Resolve",
+        "action": "Determining if damage occurred in transit or at origin",
+        "owner": "Operations",
+        "due_hours": 24,
+        "source": "KB-00006"
+      },
+      {
+        "phase": "Resolve",
+        "action": "Coordinating with QA team for supplier evaluation",
+        "owner": "Operations",
+        "due_hours": 24,
+        "source": "KB-00006"
+      },
+      {
+        "phase": "Resolve",
+        "action": "Processing refund/replacement within 48 hours",
+        "owner": "Operations",
+        "due_hours": 24,
+        "source": "KB-00006"
+      },
+      {
+        "phase": "Resolve",
+        "action": "Implementing corrective measures",
+        "owner": "Operations",
+        "due_hours": 24,
+        "source": "KB-00006"
+      },
+      {
+        "phase": "Compensate",
+        "action": "Propose goodwill within policy: service credit $100-$250 or a 20-30% discount on your next order (final amount depends on order value)",
+        "owner": "Account Manager",
+        "due_hours": 24,
+        "source": "Compensation Guidelines"
+      },
+      {
+        "phase": "Prevent",
+        "action": "Record the incident against the supplier for the monthly quality score review",
+        "owner": "Supplier QA",
+        "due_hours": 72,
+        "source": "Quality Assurance Protocol"
+      },
+      {
+        "phase": "Follow up",
+        "action": "Follow up with the customer to confirm satisfaction after resolution",
+        "owner": "Customer Service",
+        "due_hours": 48,
+        "source": "Customer Communication Standards"
+      }
+    ],
+    "sla": {
+      "acknowledge_hours": 2,
+      "start_resolution_hours": 24,
+      "start_resolution_critical_hours": 4,
+      "follow_up_hours": 24
+    },
+    "sources": [
+      {
+        "doc_id": "KB-00006",
+        "type": "resolution_guide",
+        "category": "Damaged Goods",
+        "score": 0.13
+      },
+      {
+        "doc_id": "KB-00005",
+        "type": "resolution_guide",
+        "category": "Damaged Goods",
+        "score": 0.11
+      },
+      {
+        "doc_id": "KB-00004",
+        "type": "resolution_guide",
+        "category": "Damaged Goods",
+        "score": 0.065
+      },
+      {
+        "doc_id": "KB-00035",
+        "type": "sop",
+        "category": "General",
+        "score": 0.99
+      },
+      {
+        "doc_id": "KB-00025",
+        "type": "sop",
+        "category": "General",
+        "score": 0.172
+      },
+      {
+        "doc_id": "KB-00065",
+        "type": "sop",
+        "category": "General",
+        "score": 0.672
+      },
+      {
+        "doc_id": "KB-00045",
+        "type": "sop",
+        "category": "General",
+        "score": 0.066
+      },
+      {
+        "doc_id": "KB-00055",
+        "type": "sop",
+        "category": "General",
+        "score": 0.467
+      }
+    ],
+    "supplier_profile": null,
+    "customer_reply": {
+      "subject": "Your complaint (order ORD-269087) - we're on it",
+      "body": "Dear Customer,\n\nI'm sorry your order arrived damaged. We have received your complaint (order ORD-269087) about your delivery of avocados and it is being handled as a high-priority case.\nHere is what happens next: our team will start work on this within 24 hours, and you will receive an update from us by then.\nOur planned steps: collecting visual evidence; determining if damage occurred in transit or at origin.\nTo speed things up, please reply with photos of the damaged goods and packaging.\nAs a goodwill gesture we expect to offer a service credit or a 20-30% discount on your next order; we will confirm the final amount once we have verified the details.\nBecause of the nature of this issue, a senior manager is also reviewing your case and will contact you directly.\nWe will follow up within 24 hours of resolution to make sure you are satisfied.\n\nKind regards,\nCustomer Resolution Team",
+      "generated_by": "template",
+      "tone": "urgent-empathetic"
+    },
+    "recommendations": [
+      "Escalate to supervisor within 1h",
+      "Start resolution within 24h following KB-00006",
+      "Offer goodwill within $100-$250 credit or a 20-30% discount on your next order"
+    ],
+    "agent_trace": [
+      {
+        "agent": "Classifier (ANN)",
+        "seconds": 0.0013,
+        "summary": "Damaged Goods (77%)"
+      },
+      {
+        "agent": "Analyzer",
+        "seconds": 0.0,
+        "summary": "high (score 65)"
+      },
+      {
+        "agent": "Investigator",
+        "seconds": 0.0047,
+        "summary": "3 guides, 5 policies, supplier profile not in KB"
+      },
+      {
+        "agent": "Planner",
+        "seconds": 0.0,
+        "summary": "9 steps, resolution starts within 24h"
+      },
+      {
+        "agent": "Escalation Manager",
+        "seconds": 0.0,
+        "summary": "ESCALATE -> supervisor (1 reason(s))"
+      },
+      {
+        "agent": "Communicator",
+        "seconds": 0.0,
+        "summary": "drafted reply (template, 154 words)"
+      }
+    ],
+    "complaint_id": "CMP-000006"
+  },
+  {
+    "complaint": "Service quality is deteriorating. Multiple issues with order ORD-255130 and no one seems to care.",
+    "metadata": {
+      "customer_id": "CUST-1763",
+      "supplier_id": "SUP-6278",
+      "region": "North America",
+      "channel": "social",
+      "priority": "low",
+      "product_category": "organic apples",
+      "order_id": "ORD-255130"
+    },
+    "entities": {
+      "order_id": "ORD-255130"
+    },
+    "category": "Service Complaint",
+    "confidence": 1.0,
+    "severity": "low",
+    "severity_score": 25,
+    "severity_rationale": "Category 'Service Complaint' baseline",
+    "escalation": {
+      "escalate": false,
+      "level": "none",
+      "deadline_hours": null,
+      "notify": [],
+      "reasons": [],
+      "unresolved_by_kb": false,
+      "auto_follow_up": "Escalate automatically if unresolved after 48 hours (Escalation Policy)"
+    },
+    "plan": [
+      {
+        "phase": "Acknowledge",
+        "action": "Acknowledge the complaint for ORD-255130 and confirm ownership",
+        "owner": "Customer Service",
+        "due_hours": 2,
+        "source": "SOP"
+      },
+      {
+        "phase": "Resolve",
+        "action": "Acknowledging customer's negative experience",
+        "owner": "Customer Service",
+        "due_hours": 24,
+        "source": "KB-00024"
+      },
+      {
+        "phase": "Resolve",
+        "action": "Investigating circumstances",
+        "owner": "Operations",
+        "due_hours": 24,
+        "source": "KB-00024"
+      },
+      {
+        "phase": "Resolve",
+        "action": "Taking corrective action with employee",
+        "owner": "Operations",
+        "due_hours": 24,
+        "source": "KB-00024"
+      },
+      {
+        "phase": "Resolve",
+        "action": "Offering meaningful compensation",
+        "owner": "Operations",
+        "due_hours": 24,
+        "source": "KB-00024"
+      },
+      {
+        "phase": "Resolve",
+        "action": "Assigning senior team member to rebuild relationship",
+        "owner": "Operations",
+        "due_hours": 24,
+        "source": "KB-00024"
+      },
+      {
+        "phase": "Compensate",
+        "action": "Propose goodwill within policy: service credit $25-$50 or a 10% discount on your next order (final amount depends on order value)",
+        "owner": "Account Manager",
+        "due_hours": 24,
+        "source": "Compensation Guidelines"
+      },
+      {
+        "phase": "Follow up",
+        "action": "Follow up with the customer to confirm satisfaction after resolution",
+        "owner": "Customer Service",
+        "due_hours": 48,
+        "source": "Customer Communication Standards"
+      }
+    ],
+    "sla": {
+      "acknowledge_hours": 2,
+      "start_resolution_hours": 24,
+      "start_resolution_critical_hours": 4,
+      "follow_up_hours": 24
+    },
+    "sources": [
+      {
+        "doc_id": "KB-00024",
+        "type": "resolution_guide",
+        "category": "Service Complaint",
+        "score": 0.048
+      },
+      {
+        "doc_id": "KB-00022",
+        "type": "resolution_guide",
+        "category": "Service Complaint",
+        "score": 0.046
+      },
+      {
+        "doc_id": "KB-00023",
+        "type": "resolution_guide",
+        "category": "Service Complaint",
+        "score": 0.038
+      },
+      {
+        "doc_id": "KB-00035",
+        "type": "sop",
+        "category": "General",
+        "score": 0.986
+      },
+      {
+        "doc_id": "KB-00025",
+        "type": "sop",
+        "category": "General",
+        "score": 0.217
+      },
+      {
+        "doc_id": "KB-00065",
+        "type": "sop",
+        "category": "General",
+        "score": 0.683
+      },
+      {
+        "doc_id": "KB-00045",
+        "type": "sop",
+        "category": "General",
+        "score": 0.13
+      },
+      {
+        "doc_id": "KB-00055",
+        "type": "sop",
+        "category": "General",
+        "score": 0.467
+      }
+    ],
+    "supplier_profile": null,
+    "customer_reply": {
+      "subject": "Your complaint (order ORD-255130) - we're on it",
+      "body": "Dear Customer,\n\nI sincerely apologise for the experience you had with our team. We have received your complaint (order ORD-255130) about your delivery and it is being handled as a low-priority case.\nHere is what happens next: our team will start work on this within 24 hours, and you will receive an update from us by then.\nOur planned steps: acknowledging customer's negative experience; investigating circumstances.\nAs a goodwill gesture we expect to offer a service credit or a 10% discount on your next order; we will confirm the final amount once we have verified the details.\nWe will follow up within 24 hours of resolution to make sure you are satisfied.\n\nKind regards,\nCustomer Resolution Team",
+      "generated_by": "template",
+      "tone": "empathetic"
+    },
+    "recommendations": [
+      "Start resolution within 24h following KB-00024",
+      "Offer goodwill within $25-$50 credit or a 10% discount on your next order"
+    ],
+    "agent_trace": [
+      {
+        "agent": "Classifier (ANN)",
+        "seconds": 0.0013,
+        "summary": "Service Complaint (100%)"
+      },
+      {
+        "agent": "Analyzer",
+        "seconds": 0.0,
+        "summary": "low (score 25)"
+      },
+      {
+        "agent": "Investigator",
+        "seconds": 0.0047,
+        "summary": "3 guides, 5 policies, supplier profile not in KB"
+      },
+      {
+        "agent": "Planner",
+        "seconds": 0.0,
+        "summary": "8 steps, resolution starts within 24h"
+      },
+      {
+        "agent": "Escalation Manager",
+        "seconds": 0.0,
+        "summary": "no escalation (0 reason(s))"
+      },
+      {
+        "agent": "Communicator",
+        "seconds": 0.0,
+        "summary": "drafted reply (template, 117 words)"
+      }
+    ],
+    "complaint_id": "CMP-000007"
+  },
+  {
+    "complaint": "Terrible communication regarding shipment ORD-672675. No tracking updates, no responses to calls.",
+    "metadata": {
+      "customer_id": "CUST-2998",
+      "supplier_id": "SUP-8923",
+      "region": "Asia",
+      "channel": "web",
+      "priority": "high",
+      "product_category": "asparagus",
+      "order_id": "ORD-672675"
+    },
+    "entities": {
+      "order_id": "ORD-672675"
+    },
+    "category": "Poor Communication",
+    "confidence": 0.996,
+    "severity": "medium",
+    "severity_score": 35,
+    "severity_rationale": "Category 'Poor Communication' baseline; Stated priority 'high'",
+    "escalation": {
+      "escalate": false,
+      "level": "none",
+      "deadline_hours": null,
+      "notify": [],
+      "reasons": [],
+      "unresolved_by_kb": false,
+      "auto_follow_up": "Escalate automatically if unresolved after 48 hours (Escalation Policy)"
+    },
+    "plan": [
+      {
+        "phase": "Acknowledge",
+        "action": "Acknowledge the complaint for ORD-672675 and confirm ownership",
+        "owner": "Customer Service",
+        "due_hours": 2,
+        "source": "SOP"
+      },
+      {
+        "phase": "Resolve",
+        "action": "Acknowledge complaint immediately",
+        "owner": "Customer Service",
+        "due_hours": 24,
+        "source": "KB-00014"
+      },
+      {
+        "phase": "Resolve",
+        "action": "Escalate to customer success manager",
+        "owner": "Operations",
+        "due_hours": 24,
+        "source": "KB-00014"
+      },
+      {
+        "phase": "Resolve",
+        "action": "Establish direct communication channel",
+        "owner": "Operations",
+        "due_hours": 24,
+        "source": "KB-00014"
+      },
+      {
+        "phase": "Resolve",
+        "action": "Provide hourly updates on critical issues",
+        "owner": "Operations",
+        "due_hours": 24,
+        "source": "KB-00014"
+      },
+      {
+        "phase": "Resolve",
+        "action": "Implement communication improvement plan",
+        "owner": "Operations",
+        "due_hours": 24,
+        "source": "KB-00014"
+      },
+      {
+        "phase": "Compensate",
+        "action": "Propose goodwill within policy: service credit $50-$100 or a 10% discount on your next order (final amount depends on order value)",
+        "owner": "Account Manager",
+        "due_hours": 24,
+        "source": "Compensation Guidelines"
+      },
+      {
+        "phase": "Follow up",
+        "action": "Follow up with the customer to confirm satisfaction after resolution",
+        "owner": "Customer Service",
+        "due_hours": 48,
+        "source": "Customer Communication Standards"
+      }
+    ],
+    "sla": {
+      "acknowledge_hours": 2,
+      "start_resolution_hours": 24,
+      "start_resolution_critical_hours": 4,
+      "follow_up_hours": 24
+    },
+    "sources": [
+      {
+        "doc_id": "KB-00014",
+        "type": "resolution_guide",
+        "category": "Poor Communication",
+        "score": 0.086
+      },
+      {
+        "doc_id": "KB-00013",
+        "type": "resolution_guide",
+        "category": "Poor Communication",
+        "score": 0.067
+      },
+      {
+        "doc_id": "KB-00015",
+        "type": "resolution_guide",
+        "category": "Poor Communication",
+        "score": 0.037
+      },
+      {
+        "doc_id": "KB-00035",
+        "type": "sop",
+        "category": "General",
+        "score": 0.986
+      },
+      {
+        "doc_id": "KB-00025",
+        "type": "sop",
+        "category": "General",
+        "score": 0.217
+      },
+      {
+        "doc_id": "KB-00065",
+        "type": "sop",
+        "category": "General",
+        "score": 0.653
+      },
+      {
+        "doc_id": "KB-00055",
+        "type": "sop",
+        "category": "General",
+        "score": 0.108
+      }
+    ],
+    "supplier_profile": null,
+    "customer_reply": {
+      "subject": "Your complaint (order ORD-672675) - we're on it",
+      "body": "Dear Customer,\n\nI apologise that you have not received the responses you should have. We have received your complaint (order ORD-672675) about your delivery and it is being handled as a medium-priority case.\nHere is what happens next: our team will start work on this within 24 hours, and you will receive an update from us by then.\nOur planned steps: acknowledge complaint immediately; establish direct communication channel.\nAs a goodwill gesture we expect to offer a service credit or a 10% discount on your next order; we will confirm the final amount once we have verified the details.\nWe will follow up within 24 hours of resolution to make sure you are satisfied.\n\nKind regards,\nCustomer Resolution Team",
+      "generated_by": "template",
+      "tone": "empathetic"
+    },
+    "recommendations": [
+      "Start resolution within 24h following KB-00014",
+      "Offer goodwill within $50-$100 credit or a 10% discount on your next order"
+    ],
+    "agent_trace": [
+      {
+        "agent": "Classifier (ANN)",
+        "seconds": 0.0013,
+        "summary": "Poor Communication (100%)"
+      },
+      {
+        "agent": "Analyzer",
+        "seconds": 0.0,
+        "summary": "medium (score 35)"
+      },
+      {
+        "agent": "Investigator",
+        "seconds": 0.0048,
+        "summary": "3 guides, 4 policies, supplier profile not in KB"
+      },
+      {
+        "agent": "Planner",
+        "seconds": 0.0,
+        "summary": "8 steps, resolution starts within 24h"
+      },
+      {
+        "agent": "Escalation Manager",
+        "seconds": 0.0,
+        "summary": "no escalation (0 reason(s))"
+      },
+      {
+        "agent": "Communicator",
+        "seconds": 0.0,
+        "summary": "drafted reply (template, 119 words)"
+      }
+    ],
+    "complaint_id": "CMP-000008"
+  },
+  {
+    "complaint": "Order ORD-246195 is severely delayed. We needed these organic apples by 2025-10-31 for our retail operations.",
+    "metadata": {
+      "customer_id": "CUST-2388",
+      "supplier_id": "SUP-9779",
+      "region": "Asia",
+      "channel": "email",
+      "priority": "medium",
+      "product_category": "carrots",
+      "order_id": "ORD-246195"
+    },
+    "entities": {
+      "order_id": "ORD-246195",
+      "mentioned_date": "2025-10-31",
+      "product": "organic apples"
+    },
+    "category": "Delivery Delay",
+    "confidence": 0.843,
+    "severity": "medium",
+    "severity_score": 35,
+    "severity_rationale": "Category 'Delivery Delay' baseline; Stated priority 'medium'",
+    "escalation": {
+      "escalate": false,
+      "level": "none",
+      "deadline_hours": null,
+      "notify": [],
+      "reasons": [],
+      "unresolved_by_kb": false,
+      "auto_follow_up": "Escalate automatically if unresolved after 48 hours (Escalation Policy)"
+    },
+    "plan": [
+      {
+        "phase": "Acknowledge",
+        "action": "Acknowledge the complaint for ORD-246195 and confirm ownership",
+        "owner": "Customer Service",
+        "due_hours": 2,
+        "source": "SOP"
+      },
+      {
+        "phase": "Resolve",
+        "action": "Immediately contact logistics partner to track shipment location",
+        "owner": "Customer Service",
+        "due_hours": 24,
+        "source": "KB-00001"
+      },
+      {
+        "phase": "Resolve",
+        "action": "Provide customer with updated ETA and offer 10% discount on next order if delay exceeds 3 days",
+        "owner": "Operations",
+        "due_hours": 24,
+        "source": "KB-00001"
+      },
+      {
+        "phase": "Resolve",
+        "action": "Escalate to operations manager if delay is over 7 days",
+        "owner": "Operations",
+        "due_hours": 24,
+        "source": "KB-00001"
+      },
+      {
+        "phase": "Compensate",
+        "action": "Propose goodwill within policy: service credit $50-$100 or a 10% discount on your next order (final amount depends on order value)",
+        "owner": "Account Manager",
+        "due_hours": 24,
+        "source": "Compensation Guidelines"
+      },
+      {
+        "phase": "Follow up",
+        "action": "Follow up with the customer to confirm satisfaction after resolution",
+        "owner": "Customer Service",
+        "due_hours": 48,
+        "source": "Customer Communication Standards"
+      }
+    ],
+    "sla": {
+      "acknowledge_hours": 2,
+      "start_resolution_hours": 24,
+      "start_resolution_critical_hours": 4,
+      "follow_up_hours": 24
+    },
+    "sources": [
+      {
+        "doc_id": "KB-00001",
+        "type": "resolution_guide",
+        "category": "Delivery Delay",
+        "score": 0.085
+      },
+      {
+        "doc_id": "KB-00002",
+        "type": "resolution_guide",
+        "category": "Delivery Delay",
+        "score": 0.046
+      },
+      {
+        "doc_id": "KB-00003",
+        "type": "resolution_guide",
+        "category": "Delivery Delay",
+        "score": -0.007
+      },
+      {
+        "doc_id": "KB-00035",
+        "type": "sop",
+        "category": "General",
+        "score": 0.986
+      },
+      {
+        "doc_id": "KB-00025",
+        "type": "sop",
+        "category": "General",
+        "score": 0.217
+      },
+      {
+        "doc_id": "KB-00065",
+        "type": "sop",
+        "category": "General",
+        "score": 0.763
+      },
+      {
+        "doc_id": "KB-00055",
+        "type": "sop",
+        "category": "General",
+        "score": 0.013
+      }
+    ],
+    "supplier_profile": null,
+    "customer_reply": {
+      "subject": "Your complaint (order ORD-246195) - we're on it",
+      "body": "Dear Customer,\n\nI'm sorry your order has been delayed - we know how time-sensitive perishable produce is. We have received your complaint (order ORD-246195) about your delivery of organic apples and it is being handled as a medium-priority case.\nHere is what happens next: our team will start work on this within 24 hours, and you will receive an update from us by then.\nOur planned steps: provide customer with updated ETA and offer 10% discount on next order if delay exceeds 3 days.\nAs a goodwill gesture we expect to offer a service credit or a 10% discount on your next order; we will confirm the final amount once we have verified the details.\nWe will follow up within 24 hours of resolution to make sure you are satisfied.\n\nKind regards,\nCustomer Resolution Team",
+      "generated_by": "template",
+      "tone": "empathetic"
+    },
+    "recommendations": [
+      "Start resolution within 24h following KB-00001",
+      "Offer goodwill within $50-$100 credit or a 10% discount on your next order"
+    ],
+    "agent_trace": [
+      {
+        "agent": "Classifier (ANN)",
+        "seconds": 0.0013,
+        "summary": "Delivery Delay (84%)"
+      },
+      {
+        "agent": "Analyzer",
+        "seconds": 0.0,
+        "summary": "medium (score 35)"
+      },
+      {
+        "agent": "Investigator",
+        "seconds": 0.0047,
+        "summary": "3 guides, 4 policies, supplier profile not in KB"
+      },
+      {
+        "agent": "Planner",
+        "seconds": 0.0002,
+        "summary": "6 steps, resolution starts within 24h"
+      },
+      {
+        "agent": "Escalation Manager",
+        "seconds": 0.0,
+        "summary": "no escalation (0 reason(s))"
+      },
+      {
+        "agent": "Communicator",
+        "seconds": 0.0,
+        "summary": "drafted reply (template, 135 words)"
+      }
+    ],
+    "complaint_id": "CMP-000009"
+  },
+  {
+    "complaint": "Paperwork for shipment ORD-919234 has wrong product codes. This is delaying our processing.",
+    "metadata": {
+      "customer_id": "CUST-2916",
+      "supplier_id": "SUP-6592",
+      "region": "Europe",
+      "channel": "web",
+      "priority": "low",
+      "product_category": "broccoli",
+      "order_id": "ORD-919234"
+    },
+    "entities": {
+      "order_id": "ORD-919234"
+    },
+    "category": "Documentation Error",
+    "confidence": 0.987,
+    "severity": "low",
+    "severity_score": 15,
+    "severity_rationale": "Category 'Documentation Error' baseline",
+    "escalation": {
+      "escalate": false,
+      "level": "none",
+      "deadline_hours": null,
+      "notify": [],
+      "reasons": [],
+      "unresolved_by_kb": false,
+      "auto_follow_up": "Escalate automatically if unresolved after 48 hours (Escalation Policy)"
+    },
+    "plan": [
+      {
+        "phase": "Acknowledge",
+        "action": "Acknowledge the complaint for ORD-919234 and confirm ownership",
+        "owner": "Customer Service",
+        "due_hours": 2,
+        "source": "SOP"
+      },
+      {
+        "phase": "Resolve",
+        "action": "Verify required certificates for product/region",
+        "owner": "Customer Service",
+        "due_hours": 24,
+        "source": "KB-00021"
+      },
+      {
+        "phase": "Resolve",
+        "action": "Obtain from supplier or quality team",
+        "owner": "Operations",
+        "due_hours": 24,
+        "source": "KB-00021"
+      },
+      {
+        "phase": "Resolve",
+        "action": "Provide digital copies immediately",
+        "owner": "Operations",
+        "due_hours": 24,
+        "source": "KB-00021"
+      },
+      {
+        "phase": "Resolve",
+        "action": "Mail originals overnight",
+        "owner": "Operations",
+        "due_hours": 24,
+        "source": "KB-00021"
+      },
+      {
+        "phase": "Resolve",
+        "action": "Add to shipment checklist for future orders",
+        "owner": "Operations",
+        "due_hours": 24,
+        "source": "KB-00021"
+      },
+      {
+        "phase": "Compensate",
+        "action": "Propose goodwill within policy: service credit $25-$50 or a 10% discount on your next order (final amount depends on order value)",
+        "owner": "Account Manager",
+        "due_hours": 24,
+        "source": "Compensation Guidelines"
+      },
+      {
+        "phase": "Follow up",
+        "action": "Follow up with the customer to confirm satisfaction after resolution",
+        "owner": "Customer Service",
+        "due_hours": 48,
+        "source": "Customer Communication Standards"
+      }
+    ],
+    "sla": {
+      "acknowledge_hours": 2,
+      "start_resolution_hours": 24,
+      "start_resolution_critical_hours": 4,
+      "follow_up_hours": 24
+    },
+    "sources": [
+      {
+        "doc_id": "KB-00021",
+        "type": "resolution_guide",
+        "category": "Documentation Error",
+        "score": 0.052
+      },
+      {
+        "doc_id": "KB-00020",
+        "type": "resolution_guide",
+        "category": "Documentation Error",
+        "score": 0.045
+      },
+      {
+        "doc_id": "KB-00019",
+        "type": "resolution_guide",
+        "category": "Documentation Error",
+        "score": 0.044
+      },
+      {
+        "doc_id": "KB-00035",
+        "type": "sop",
+        "category": "General",
+        "score": 0.986
+      },
+      {
+        "doc_id": "KB-00025",
+        "type": "sop",
+        "category": "General",
+        "score": 0.217
+      },
+      {
+        "doc_id": "KB-00065",
+        "type": "sop",
+        "category": "General",
+        "score": 0.58
+      },
+      {
+        "doc_id": "KB-00045",
+        "type": "sop",
+        "category": "General",
+        "score": 0.008
+      },
+      {
+        "doc_id": "KB-00055",
+        "type": "sop",
+        "category": "General",
+        "score": 0.467
+      }
+    ],
+    "supplier_profile": null,
+    "customer_reply": {
+      "subject": "Your complaint (order ORD-919234) - we're on it",
+      "body": "Dear Customer,\n\nThank you for letting us know about the documentation error, and I apologise for the inconvenience. We have received your complaint (order ORD-919234) about your delivery and it is being handled as a low-priority case.\nHere is what happens next: our team will start work on this within 24 hours, and you will receive an update from us by then.\nOur planned steps: verify required certificates for product/region; provide digital copies immediately.\nAs a goodwill gesture we expect to offer a service credit or a 10% discount on your next order; we will confirm the final amount once we have verified the details.\nWe will follow up within 24 hours of resolution to make sure you are satisfied.\n\nKind regards,\nCustomer Resolution Team",
+      "generated_by": "template",
+      "tone": "empathetic"
+    },
+    "recommendations": [
+      "Start resolution within 24h following KB-00021",
+      "Offer goodwill within $25-$50 credit or a 10% discount on your next order"
+    ],
+    "agent_trace": [
+      {
+        "agent": "Classifier (ANN)",
+        "seconds": 0.0014,
+        "summary": "Documentation Error (99%)"
+      },
+      {
+        "agent": "Analyzer",
+        "seconds": 0.0,
+        "summary": "low (score 15)"
+      },
+      {
+        "agent": "Investigator",
+        "seconds": 0.0047,
+        "summary": "3 guides, 5 policies, supplier profile not in KB"
+      },
+      {
+        "agent": "Planner",
+        "seconds": 0.0,
+        "summary": "8 steps, resolution starts within 24h"
+      },
+      {
+        "agent": "Escalation Manager",
+        "seconds": 0.0,
+        "summary": "no escalation (0 reason(s))"
+      },
+      {
+        "agent": "Communicator",
+        "seconds": 0.0,
+        "summary": "drafted reply (template, 125 words)"
+      }
+    ],
+    "complaint_id": "CMP-000010"
+  }
+]

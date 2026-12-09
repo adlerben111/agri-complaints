@@ -1,0 +1,2 @@
+# Optional: real MiniLM sentence embeddings (CPU torch). Without these the pipeline uses the TF-IDF+SVD fallback.
+sentence-transformers>=3.0

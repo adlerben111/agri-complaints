@@ -1,0 +1,165 @@
+{
+  "embedder": "TF-IDF + SVD/LSA (fallback)",
+  "ann_hidden_layers": [
+    512,
+    256
+  ],
+  "alpha": 0.001,
+  "calibration_temperature": 0.2,
+  "novelty_similarity_threshold": 0.07817918062210083,
+  "test_accuracy": 1.0,
+  "test_macro_f1": 1.0,
+  "test_weighted_f1": 1.0,
+  "test_n": 50,
+  "test_n_text_seen_in_train": 37,
+  "test_n_unseen_text": 13,
+  "test_accuracy_unseen_text": 1.0,
+  "grouped_cv_accuracy_mean": 0.674,
+  "grouped_cv_accuracy_std": 0.14961283367412037,
+  "grouped_cv_macro_f1_mean": 0.577990864299718,
+  "mean_confidence_correct": 0.9573724865913391,
+  "mean_confidence_wrong": null,
+  "baseline_logreg_test_accuracy": 1.0,
+  "per_class": {
+    "Damaged Goods": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1-score": 1.0,
+      "support": 14.0
+    },
+    "Delivery Delay": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1-score": 1.0,
+      "support": 6.0
+    },
+    "Documentation Error": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1-score": 1.0,
+      "support": 6.0
+    },
+    "Missing Items": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1-score": 1.0,
+      "support": 5.0
+    },
+    "Poor Communication": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1-score": 1.0,
+      "support": 3.0
+    },
+    "Pricing Error": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1-score": 1.0,
+      "support": 3.0
+    },
+    "Quality Issues": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1-score": 1.0,
+      "support": 4.0
+    },
+    "Service Complaint": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1-score": 1.0,
+      "support": 9.0
+    },
+    "accuracy": 1.0,
+    "macro avg": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1-score": 1.0,
+      "support": 50.0
+    },
+    "weighted avg": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1-score": 1.0,
+      "support": 50.0
+    }
+  },
+  "rag": {
+    "index": {
+      "raw_docs": 274,
+      "indexed_docs": 229,
+      "dim": 128
+    },
+    "guide_retrieval_true_category": {
+      "top1_precision": 0.7,
+      "hit_at_3": 0.8,
+      "hit_at_5": 0.84,
+      "mrr": 0.7566666666666666,
+      "queries": 50
+    },
+    "unfiltered_hit_at_5": 0.6,
+    "semantic_queries_hit_at_3": 0.6,
+    "semantic_queries": [
+      {
+        "query": "How fast must a critical complaint be escalated?",
+        "expected": "Escalation Policy",
+        "hit_top3": true,
+        "top1": "Escalation Policy: Complaints marked as 'critical' priority must be escalated to operation"
+      },
+      {
+        "query": "What compensation can we offer a customer?",
+        "expected": "Compensation Guidelines",
+        "hit_top3": false,
+        "top1": "Delivery delay resolution process: Check warehouse dispatch logs, verify carrier pickup ti"
+      },
+      {
+        "query": "How quickly do we have to acknowledge a complaint?",
+        "expected": "Standard Operating Procedure",
+        "hit_top3": false,
+        "top1": "For communication failures: 1) Acknowledge complaint immediately, 2) Escalate to customer "
+      },
+      {
+        "query": "How should we write to unhappy customers?",
+        "expected": "Customer Communication Standards",
+        "hit_top3": false,
+        "top1": "Documentation error handling: Identify missing/incorrect documents, coordinate with compli"
+      },
+      {
+        "query": "temperature logs for perishable goods during transit",
+        "expected": "Quality Assurance Protocol",
+        "hit_top3": true,
+        "top1": "Quality Assurance Protocol: All perishable goods must be inspected at warehouse before shi"
+      },
+      {
+        "query": "check the carrier and give the customer a new ETA",
+        "expected": "Delivery Delay",
+        "hit_top3": true,
+        "top1": "Delivery delay resolution process: Check warehouse dispatch logs, verify carrier pickup ti"
+      },
+      {
+        "query": "customer was charged more than the quote",
+        "expected": "Pricing Error",
+        "hit_top3": true,
+        "top1": "For billing errors: 1) Pull original quote and contract terms, 2) Identify source of error"
+      },
+      {
+        "query": "staff member was rude to the client",
+        "expected": "Service Complaint",
+        "hit_top3": true,
+        "top1": "Service complaint resolution: Apologize sincerely, investigate incident with involved staf"
+      },
+      {
+        "query": "refund processing deadline",
+        "expected": "Compensation Guidelines",
+        "hit_top3": false,
+        "top1": "Handle damaged goods by: Collecting visual evidence, determining if damage occurred in tra"
+      },
+      {
+        "query": "photos as evidence of broken crates",
+        "expected": "Damaged Goods",
+        "hit_top3": true,
+        "top1": "For quality concerns: 1) Collect evidence (photos, samples if possible), 2) Issue immediat"
+      }
+    ],
+    "test_supplier_profile_coverage": "0/50 test complaints have a supplier profile in the KB"
+  }
+}

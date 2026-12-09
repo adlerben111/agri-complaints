@@ -1,0 +1,53 @@
+# Open http://localhost:8500 for the unified app (dark theme). The four separate apps below are kept for the 8501-8504 requirement.
+# Ports: 8500 unified | 8501 EDA | 8502 Classifier | 8503 RAG assistant | 8504 Multi-agent system | 8000 FastAPI
+x-streamlit: &streamlit
+  image: agri-complaints:latest
+  restart: unless-stopped
+  depends_on:
+    api: {condition: service_healthy}
+  environment: &env
+    API_URL: http://api:8000
+    LLM_PROVIDER: ${LLM_PROVIDER:-}          # optional: anthropic | openai
+    LLM_MODEL: ${LLM_MODEL:-}
+    ANTHROPIC_API_KEY: ${ANTHROPIC_API_KEY:-}
+    OPENAI_API_KEY: ${OPENAI_API_KEY:-}
+
+services:
+  platform:
+    <<: *streamlit
+    command: streamlit run apps/platform_app.py --server.port=8500 --server.address=0.0.0.0
+    ports: ["8500:8500"]
+
+  api:
+    build: {context: ., args: {WITH_MINILM: "${WITH_MINILM:-true}"}}
+    image: agri-complaints:latest
+    restart: unless-stopped
+    command: uvicorn api.main:app --host 0.0.0.0 --port 8000
+    environment: {<<: *env, API_URL: ""}
+    ports: ["8000:8000"]
+    healthcheck:
+      test: ["CMD", "curl", "-fs", "http://localhost:8000/health"]
+      interval: 15s
+      timeout: 5s
+      retries: 10
+      start_period: 30s
+
+  eda:
+    <<: *streamlit
+    command: streamlit run apps/eda_dashboard.py --server.port=8501 --server.address=0.0.0.0
+    ports: ["8501:8501"]
+
+  classifier:
+    <<: *streamlit
+    command: streamlit run apps/classifier_app.py --server.port=8502 --server.address=0.0.0.0
+    ports: ["8502:8502"]
+
+  rag:
+    <<: *streamlit
+    command: streamlit run apps/rag_app.py --server.port=8503 --server.address=0.0.0.0
+    ports: ["8503:8503"]
+
+  agents:
+    <<: *streamlit
+    command: streamlit run apps/agents_app.py --server.port=8504 --server.address=0.0.0.0
+    ports: ["8504:8504"]
