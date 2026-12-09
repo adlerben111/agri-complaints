@@ -2,7 +2,7 @@
 import json
 import pandas as pd, plotly.express as px, streamlit as st
 from src import services
-from src.config import CATEGORIES
+from src.config import CATEGORIES, TEST_CSV
 
 SEV = {"low": "#5b9a6b", "medium": "#d1a437", "high": "#e08a3c", "critical": "#d9493e"}
 SAMPLES = {
@@ -15,27 +15,53 @@ SAMPLES = {
 }
 badge = lambda t, c: f'<span class="badge" style="background:{c}">{t}</span>'
 
+
+@st.cache_data
+def open_orders():
+    """Held-out test complaints (never seen in training), used as the open-order queue."""
+    d = pd.read_csv(TEST_CSV, parse_dates=["timestamp"]).sort_values("timestamp", ascending=False)
+    d["label"] = d.order_id + "  ·  " + d.customer_id + "  ·  " + d.timestamp.dt.strftime("%b %d") + "  ·  " + d.channel
+    return d.set_index("order_id")
+
 st.title("🌿 Complaint Workspace")
 st.caption("Paste a complaint, get a category, severity, resolution plan, escalation decision and a ready-to-send reply - in one pass.")
 t_resolve, t_ask, t_batch = st.tabs(["Resolve a complaint", "Ask the knowledge base", "Batch classify"])
 
 # ------------------------------------------------------------------ resolve
 with t_resolve:
-    c1, c2 = st.columns([3, 1])
-    choice = c2.selectbox("Try a sample", ["(write your own)"] + list(SAMPLES), index=1)
-    text = c1.text_area("Complaint", SAMPLES.get(choice, ""), height=100, placeholder="Paste the customer's complaint here...")
-    with st.expander("Add customer / supplier details (optional)"):
+    orders = open_orders()
+    source = st.radio("Start from", ["Open order", "Sample", "Write your own"], horizontal=True, label_visibility="collapsed")
+    order, sample_text = None, ""
+    if source == "Open order":
+        oid = st.selectbox(f"Order / shipment ID ({len(orders)} open complaints - type to search)", orders.index,
+                           format_func=lambda o: orders.at[o, "label"])
+        order = orders.loc[oid]
+        o = st.columns(5)
+        for col, (k, v) in zip(o, [("Customer", order.customer_id), ("Supplier", order.supplier_id), ("Stated priority", order.priority),
+                                   ("Region", order.region), ("Logged", order.timestamp.strftime("%Y-%m-%d %H:%M"))]):
+            col.markdown(f"<small>{k}</small><br>**{v}**", unsafe_allow_html=True)
+    elif source == "Sample":
+        sample_text = SAMPLES[st.selectbox("Try a sample", list(SAMPLES))]
+    default = order.complaint_text if order is not None else sample_text
+    text = st.text_area("Complaint", default, height=100, placeholder="Paste the customer's complaint here...")
+    pr_opts = ["", "low", "medium", "high", "critical"]
+    with st.expander("Customer / supplier details" + (" (filled from the order)" if order is not None else " (optional)"), expanded=False):
         a, b, c = st.columns(3)
-        md = {"customer_id": a.text_input("Customer ID"), "supplier_id": b.text_input("Supplier ID (e.g. SUP-8460)"),
-              "priority": c.selectbox("Priority stated by customer/agent", ["", "low", "medium", "high", "critical"])}
+        md = {"customer_id": a.text_input("Customer ID", order.customer_id if order is not None else ""),
+              "supplier_id": b.text_input("Supplier ID (e.g. SUP-8460)", order.supplier_id if order is not None else ""),
+              "priority": c.selectbox("Priority stated by customer/agent", pr_opts, index=pr_opts.index(order.priority) if order is not None else 0)}
         md = {k: v for k, v in md.items() if v}
     if st.button("Resolve complaint", type="primary", disabled=not text.strip()):
         with st.spinner("Classifying, investigating, planning..."):
             st.session_state.rep = services.resolve(text, md)
+            st.session_state.rep_truth = order.category if order is not None and text == order.complaint_text else None
     r = st.session_state.get("rep")
     if r:
         e, cl = r["escalation"], r["category"]
         st.markdown("---")
+        truth = st.session_state.get("rep_truth")
+        if truth:
+            (st.success if truth == cl else st.warning)(f"Recorded category for this order: **{truth}** - model predicted **{cl}** " + ("✓" if truth == cl else "✗"))
         m = st.columns(4)
         m[0].metric("Category", cl); m[1].metric("Severity", f"{r['severity'].upper()} ({r['severity_score']})")
         m[2].metric("Escalation", {"operations_manager": "Ops manager", "supervisor": "Supervisor"}.get(e["level"], "None"))

@@ -3,6 +3,7 @@
 Conditional edge: if the Investigator finds no applicable resolution guide, the Planner is replaced by a manual-triage
 plan and the Escalation Manager flags the case as 'unresolved by knowledge base'.
 """
+from __future__ import annotations
 import functools
 from langchain_core.runnables import RunnableLambda
 from langgraph.graph import END, START, StateGraph
