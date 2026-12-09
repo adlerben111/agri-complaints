@@ -7,7 +7,7 @@ complaint -> ANN classifier -> Analyzer -> Investigator (FAISS RAG) -> Planner -
                                                    \-- no guide found -> manual-triage plan -/
 ```
 
-**Live demo:** _add your Streamlit Cloud link here_ · **Code:** https://github.com/adlerben111/agri-complaints
+**Live demo:** https://agri-complaints.streamlit.app · **Code:** https://github.com/adlerben111/agri-complaints
 
 **Tech:** Python · scikit-learn (MLP) · FAISS · LangGraph / LangChain · Streamlit · FastAPI · Docker
 
