@@ -1,6 +1,7 @@
 # Agri Complaint Management Platform
 
-AI-assisted complaint resolution for the agricultural supply chain: ANN classifier -> FAISS RAG knowledge base -> LangGraph multi-agent workflow -> Streamlit dashboards + FastAPI, packaged with Docker.
+This is an AI-assisted complaint resolution for an agricultural supply chain, part of my final capstone project.
+The workflow setup is as follows: ANN classifier -> FAISS RAG knowledge base -> LangGraph multi-agent workflow -> Streamlit dashboards + FastAPI, packaged with Docker.
 
 ```
 complaint -> ANN classifier -> Analyzer -> Investigator (FAISS RAG) -> Planner -> Escalation Manager -> Communicator -> resolution report
@@ -11,7 +12,7 @@ complaint -> ANN classifier -> Analyzer -> Investigator (FAISS RAG) -> Planner -
 
 **Tech:** Python · scikit-learn (MLP) · FAISS · LangGraph / LangChain · Streamlit · FastAPI · Docker
 
-## Deploy on Streamlit Community Cloud
+## To Deploy on Streamlit:
 1. Push this repo to GitHub (public).
 2. On [share.streamlit.io](https://share.streamlit.io) → **Create app** → pick the repo, branch `main`, main file `apps/platform_app.py`.
 3. Under **Advanced settings** choose **Python 3.12**. (scikit-learn is pinned to 1.9.1 because the saved models were trained with it.)
@@ -59,9 +60,9 @@ pytest tests
 | Agents on 50 test complaints | 100% category match, 42% escalated, ~20 ms each |
 | Agent severity vs stated priority | 54% exact, 94% within one level |
 
-### Read these caveats before trusting the numbers
-1. **The data is heavily templated.** The 500 training complaints contain only 230 distinct texts once order ids, dates, amounts and counts are masked, and 37 of the 50 test texts also occur in training. The 100% test accuracy therefore mostly measures template recall. The 67% grouped-CV figure (whole templates held out) is the pessimistic bound; real-world accuracy on freely worded complaints will fall between the two. Some classes have only 5 distinct templates.
-2. **Embeddings.** The target model is `all-MiniLM-L6-v2`. The build environment used for development had no access to Hugging Face, so all figures above were produced with the built-in fallback (TF-IDF + SVD, 128-d). The code switches to MiniLM automatically when `sentence-transformers` and the model are available (the Dockerfile installs both), and records which backend each artifact used. **MiniLM results have not been measured**; expect better semantic retrieval and paraphrase robustness, but re-run `scripts/run_pipeline.sh` and check `reports/model_metrics.json`.
+### PLEASE NOTE:
+1. **The data is heavily templated.** The 500 training complaints contain only 230 distinct texts once order ids, dates, amounts and counts are masked; 37 of the 50 also occur in training. The 100% test accuracy therefore mostly measures template recall. The 67% grouped-CV figure (whole templates held out) is the pessimistic bound; real-world accuracy on freely worded complaints will fall between the two. Some classes have only 5 distinct templates.
+2. **Embeddings.** The target model is `all-MiniLM-L6-v2`. The build environment used had no access to Hugging Face, so all figures above were produced with the built-in fallback (TF-IDF + SVD, 128-d) tool. The code switches to MiniLM automatically when `sentence-transformers` and the model are available (the Dockerfile installs both), and records which backend each artifact used. **MiniLM results have not been measured**; expect better semantic retrieval and paraphrase robustness, but re-run `scripts/run_pipeline.sh` and check `reports/model_metrics.json`.
 3. **Docker was not built here** (no Docker daemon in the development sandbox). `docker compose config` validates; the app stack itself was verified by running uvicorn + the four Streamlit servers on ports 8000/8501-8504.
 4. **No resolution-outcome column exists** in the data, so "resolution outcomes" are analysed through priority mix; historical resolutions come from the KB guides.
 5. `product_category` disagrees with the product named in the complaint text in 97% of rows; 70 texts cite 2025 delivery dates although all timestamps are in 2024. The pipeline does not use `product_category`.
